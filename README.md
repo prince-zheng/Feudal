@@ -1,4 +1,4 @@
-# Feudal
+# **Feudal**
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
@@ -6,7 +6,7 @@ Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strate
 
 [Download Feudal](https://github.com/prince-zheng/Feudal/releases/latest)
 
-## Contents
+## **Contents**
 
 - [Getting started](#getting-started)
 - [Game setup](#game-setup)
@@ -22,14 +22,14 @@ Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strate
 - [Controls](#controls)
 - [Board editor](#board-editor)
 
-## Getting started
+## **Getting started**
 
-### System Requirements
+### **System Requirements**
 - macOS (Apple Silicon) or Windows (x64)
 - Java 17 or newer (Java 21 recommended)
 - Internet connection for online multiplayer and updates
 
-### Installation
+### **Installation**
 
 Download the appropriate ZIP from the [latest release](https://github.com/prince-zheng/Feudal/releases/latest):
 
@@ -42,7 +42,7 @@ Extract the entire ZIP into a writable folder and launch Feudal from that folder
 
 Feudal checks for updates automatically. You can also select **Check for Updates** in Settings or click the version number on the main menu to check for updates and view release notes.
 
-### Playing a match
+### **Playing a match**
 
 | Mode | Instructions |
 | --- | --- |
@@ -54,9 +54,9 @@ The default port is `21826`. Online players must use the same release and be abl
 
 In Local mode, the current player's view remains visible after their turn. Select **Pass View** or press **Space** or **Enter** to hide the board. The next player selects **Continue** or presses either key again to see their own perspective. Passing the view does not pass the turn.
 
-## Game setup
+## **Game setup**
 
-The two factions are **Shinto** and **Buddhist**. **Shinto moves first.**
+The two factions are **Shinto** and **Buddhist**. Shinto moves first.
 
 Each faction has six pieces: Fox, Koi, Dragon, Phoenix, Crane, and Deer. Each piece is randomly assigned one of the six roles, with **exactly one of every role per faction**. The identity of a piece does not determine its role. Each Ninja is also randomly assigned a specialization, and the two opposing Ninjas cannot have the same special role.
 
@@ -64,7 +64,7 @@ You can see your own pieces' roles and abilities, but your opponent's roles rema
 
 Players alternate turns, taking one legal action at a time by moving, killing, frisking, reinforcing, or summoning. *There is no voluntary turn pass.*
 
-## Boards and movement
+## **Boards and movement**
 
 A board consists of tiles joined by connections. Two tiles that appear next to each other are not necessarily connected.
 
@@ -87,7 +87,7 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 - Pieces starting on a Castle or Castle Wall *at the very beginning of the game* have a default movement of 1-2 tiles, regardless of role.
 - The same complete game state may occur **at most three times**. An action that would produce a fourth occurrence is illegal.
 
-## Roles
+## **Roles**
 
 | Role | Default movement | Default ability |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Ninja** | 1 | Specialize |
 | **Ronin** | 1 | Frisk |
 
-## Specialization
+## **Specialization**
 
 | Special Role | Ability |
 | --- | --- |
@@ -109,28 +109,28 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 
 Reinforcing a Ninja **does not replenish** a spent one-use ability.
 
-### Last stand
+### **Last stand**
 
 If a faction's Shogun, Ashigaru, Samurai, and Ronin are all killed, the Ninja **permanently gains the ability to kill**.
 
 - Swordsman and Thief lose their specialties and receive the killing ability instead.
 - Elite and Vengeant keep their specialties in addition to their new killing ability.
 
-## Killing and frisking
+## **Killing and frisking**
 
-### Killing
+### **Killing**
 
 A piece with the ability to kill can kill an enemy piece directly adjacent to it. The killer moves to the killed piece's position, and the killed piece is removed from the board. If the killed piece is a Vengeant Ninja, then both pieces are killed instead.
 
 An enemy Castle Wall can also be "killed," which changes all of the enemy's Castle Wall tiles into Castle tiles without moving the killer or killing any piece that may occupy the Castle Wall.
 
-### Frisking
+### **Frisking**
 
 A piece with the ability to frisk can frisk an *unrevealed* enemy piece directly adjacent to it. The frisked piece is revealed.
 
 If the frisked piece is a Daimyo, **the Daimyo kills the frisker**. If the frisker is on a tile that the Daimyo can’t move to, the frisker is killed without the Daimyo moving. If a Daimyo infiltrates an enemy Castle when it kills the frisker, it reveals any enemy piece before the start of the Daimyo's faction's next turn.
 
-### Cooldowns
+### **Cooldowns**
 
 Kill and frisk cooldowns are **separate and shared by all pieces of a faction**. Pieces with the corresponding ability can only perform a kill or frisk action when its cooldown is zero.
 
@@ -138,9 +138,9 @@ Kill and frisk cooldowns are **separate and shared by all pieces of a faction**.
 
 When a Daimyo kills its frisker, it **bypasses the kill cooldown** but still sets its faction's kill cooldown to 2.
 
-## Reinforcing and summoning
+## **Reinforcing and summoning**
 
-### Reinforcing
+### **Reinforcing**
 
 A faction with a living Shogun can restore a killed friendly piece or rebuild its Castle Walls.
 
@@ -152,7 +152,7 @@ Both types of reinforcement have the same cost:
 - If the Shogun is *hidden*, it becomes revealed.
 - If the Shogun is *already revealed*, it is captured as the cost of reinforcement.
 
-### Summoning
+### **Summoning**
 
 A faction may sacrifice its living, *unrevealed* Shogun to summon a spirit that possesses one of its living pieces other than the Shogun or Daimyo. The possessed piece and Shogun are revealed, and the Shogun is killed.
 
@@ -165,11 +165,11 @@ A faction may sacrifice its living, *unrevealed* Shogun to summon a spirit that 
 
 To summon, select the piece that will be possessed, *right-click* the Shogun, and choose one of the spirits.
 
-### Danger
+### **Danger**
 
 A Shogun is **in danger** if there is an enemy piece directly adjacent to it. The enemy's role and ability to attack do not matter. A Shogun **cannot reinforce or summon spirits** while it is in danger.
 
-## Castle Infiltration
+## **Castle Infiltration**
 
 Entering an enemy Castle reveals the infiltrating piece and grants a role-specific bonus ability. Pieces possessed by Tengu may also infiltrate enemy Castle Walls.
 
@@ -186,7 +186,7 @@ If a Daimyo infiltrates an enemy Castle by moving onto it, it reveals an unrevea
 
 **The bonus ability is lost when a piece is killed.** Each piece can only earn its bonus ability once until it is killed, in which case it can infiltrate again.
 
-## Win conditions
+## **Win conditions**
 
 A faction wins as soon as it satisfies an applicable win condition.
 
@@ -201,7 +201,7 @@ A faction wins as soon as it satisfies an applicable win condition.
 
 **There are no draws.** If both factions satisfy a win condition simultaneously, Buddhist wins.
 
-## Match rules
+## **Match rules**
 
 - **Undo:** Both players must agree to reverse the most recent gameplay action. A declined Undo cannot be requested again by the same player until another gameplay action occurs.
 - **Concede:** Either player may concede without the opponent's approval. Concession ends the match and cannot be undone.
@@ -213,7 +213,7 @@ A faction wins as soon as it satisfies an applicable win condition.
 
 **Legal-action indicators** are red dots. The **last-action indicators** are boxes, which are black for movement, red for killing, blue for frisking, green for reinforcement, and purple for possession.
 
-## Notes
+## **Notes**
 
 *Right-click* an enemy piece to open its notes. Multiple suspected roles can be selected, and clicking a selected role deselects it. The suspected roles replace **Hidden** when hovering over the piece (e.g. *Samurai/Ashigaru/Ninja?*). Once the piece is revealed, its actual role is shown instead.
 
@@ -221,7 +221,7 @@ Additional notes can be written in the same panel. Drag the heading to move the 
 
 Notes are **private** and can be edited during either player's turn without affecting gameplay. Notes are retained after Undo or reconnection but are cleared when starting a rematch or leaving the match.
 
-## Controls
+## **Controls**
 
 | Control | Function |
 | --- | --- |
@@ -236,10 +236,9 @@ Notes are **private** and can be edited during either player's turn without affe
 | Click while viewing replay | Return to the live board. |
 | Space / Enter | Pass View or Continue in Local mode. |
 | T | Open or toggle chat in online mode, when not typing. |
-| Rulebook icon | Open the in-game Rulebook. |
 | Esc | Close the active menu, or leave the match. |
 
-## Board editor
+## **Board editor**
 
 Create custom boards by selecting **Editor** on the main menu.
 
