@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.1.4
+**Rules version:** v1.1.5
 
 [Download Feudal](https://github.com/prince-zheng/Feudal/releases/latest)
 
@@ -18,7 +18,6 @@ Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strate
 - [Castle infiltration](#castle-infiltration)
 - [Win conditions](#win-conditions)
 - [Match rules](#match-rules)
-- [Notes](#notes)
 - [Controls](#controls)
 - [Board editor](#board-editor)
 
@@ -41,6 +40,17 @@ Download the appropriate ZIP from the [latest release](https://github.com/prince
 Extract the entire ZIP into a writable folder and launch Feudal from that folder. Keep the application, installation marker, and accompanying data and libraries together. A compatible Java runtime is required.
 
 Feudal checks for updates automatically. You can also select **Check for Updates** in Settings or click the version number on the main menu to check for updates and view release notes.
+
+### **User data**
+
+Settings, custom boards, saved replays, and reconnection credentials are stored separately from the installation.
+
+| Platform | User data folder |
+| --- | --- |
+| macOS | `~/Library/Application Support/Feudal/` |
+| Windows | `%APPDATA%\Feudal\` |
+
+Custom boards and saved replays are stored in the `Boards` and `Replays` folders, respectively. Existing user data is migrated automatically when updating from older releases. User data is preserved when updating or reinstalling Feudal.
 
 ### **Playing a match**
 
@@ -198,6 +208,7 @@ A faction wins as soon as it satisfies an applicable win condition.
 | **Court** | Reveal five enemy pieces, including killed pieces |
 | **Confine** | The opponent does not have any legal moves or actions |
 | **Concede** | The opponent voluntarily concedes |
+| **Clocked** | The opponent runs out of time |
 
 **There are no draws.** If both factions satisfy a win condition simultaneously, Buddhist wins.
 
@@ -206,20 +217,35 @@ A faction wins as soon as it satisfies an applicable win condition.
 - **Undo:** Both players must agree to reverse the most recent gameplay action. A declined Undo cannot be requested again by the same player until another gameplay action occurs.
 - **Concede:** Either player may concede without the opponent's approval. Concession ends the match and cannot be undone.
 - **Rematch:** After a match ends, both players can agree to play again on the same battlefield. Factions are swapped, and roles are randomized again.
+- **Reveal Pieces:** After a match ends, both players can agree to reveal all pieces throughout the entire replay history. A declined request cannot be requested again by the same player. Undo is no longer available once all pieces are revealed.
 
-**Online matches pause if a player disconnects.** The disconnected player can automatically reconnect while the original host remains running. Rejoining manually using the same host address and port can also restore a reserved seat when the original local credentials are retained. Closing the host ends the match.
+### **Turn time limit**
 
-**Replay** lets players review previous states from their own perspective without changing the game. It does not reveal previously hidden enemy information.
+In Host or Local mode, select a turn time limit of 10 seconds, 30 seconds, 1 minute, 2 minutes, 3 minutes, 5 minutes, or Unlimited (default). The timer resets at the start of each turn. A player must complete their action, including any required revelation, before time runs out.
 
-**Legal-action indicators** are red dots. The **last-action indicators** are boxes, which are black for movement, red for killing, blue for frisking, green for reinforcement, and purple for possession.
+The timer continues while viewing menus or replays. In Local mode, the next player's timer starts when they select **Continue**. An accepted Undo restores the previous turn's remaining time.
 
-## **Notes**
+### **Disconnects**
 
-*Right-click* an enemy piece to open its notes. Multiple suspected roles can be selected, and clicking a selected role deselects it. The suspected roles replace **Hidden** when hovering over the piece (e.g. *Samurai/Ashigaru/Ninja?*). Once the piece is revealed, its actual role is shown instead.
+**Online matches pause if a player disconnects.** The disconnected player can automatically reconnect while the original host remains running. Rejoining manually using the same host address and port can also restore a reserved seat when the original local credentials are retained. Closing the host ends the match. Leaving a completed match requires confirmation.
+
+### **Replay**
+
+**Replay** lets players review previous states from their own perspective without changing the game. It does not reveal previously hidden enemy information unless both players agree to reveal all pieces after the match ends.
+
+Select **Save Replay** after a match ends to save the replay as a *Personal Replay*, or a *Public Replay* if all pieces have been revealed. Saved replays can be played, renamed, or deleted from the replay menu. Use the timeline or playback controls to browse the replay manually or automatically.
+
+### **Notes**
+
+*Right-click* an enemy piece to open its notes. Multiple suspected roles can be selected, and clicking a selected role deselects it. The suspected roles replace **Hidden** when hovering over the piece (e.g. *Samurai/Ashigaru/Ninja?*). Once the piece is revealed, its actual role is shown instead and darkened in the notes panel.
 
 Additional notes can be written in the same panel. Drag the heading to move the panel or drag its bottom-right corner to resize it.
 
 Notes are **private** and can be edited during either player's turn without affecting gameplay. Notes are retained after Undo or reconnection but are cleared when starting a rematch or leaving the match.
+
+### **Indicators**
+
+**Legal-action indicators** are red dots. The **last-action indicators** are boxes, which are black for movement, red for killing, blue for frisking, green for reinforcement, and purple for possession.
 
 ## **Controls**
 
@@ -233,10 +259,17 @@ Notes are **private** and can be edited during either player's turn without affe
 | Right-click an enemy piece | Open its notes. |
 | Click an unrevealed enemy after Daimyo infiltration | Reveal that piece. |
 | Left / Right arrows | Browse replay history. |
-| Click while viewing replay | Return to the live board. |
+| Replay timeline and playback controls | Browse replay history or toggle autoplay. |
+| Live or click outside the replay controls | Return to the live board during a match. |
+| Back | Return to the replay menu when viewing a saved replay. |
+| Space | Toggle autoplay in online or saved replays. |
 | Space / Enter | Pass View or Continue in Local mode. |
 | T | Open or toggle chat in online mode, when not typing. |
-| Esc | Close the active menu, or leave the match. |
+| Replay icon | Open the replay menu. |
+| Rulebook icon | Open the in-game Rulebook. |
+| Ctrl / Cmd + F | Search the Rulebook while it is open. |
+| Enter / Shift + Enter | Find the next or previous match in the Rulebook. |
+| Esc | Close the active menu, return from replay, or request to concede or leave the match. |
 
 ## **Board editor**
 
