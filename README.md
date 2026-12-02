@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.1.5
+**Rules version:** v1.1.6
 
 [Download Feudal](https://github.com/prince-zheng/Feudal/releases/latest)
 
@@ -221,7 +221,7 @@ A faction wins as soon as it satisfies an applicable win condition.
 
 ### **Turn time limit**
 
-In Host or Local mode, select a turn time limit of 10 seconds, 30 seconds, 1 minute, 2 minutes, 3 minutes, 5 minutes, or Unlimited (default). The timer resets at the start of each turn. A player must complete their action, including any required revelation, before time runs out.
+In Host or Local mode, select a turn time limit of 10 seconds, 20 seconds, 30 seconds, 1 minute, 2 minutes, a custom time limit (up to 59:59), or Unlimited (default). The custom time limit is 5 minutes if left blank. The timer resets at the start of each turn. A player must complete their action before time runs out.
 
 The timer continues while viewing menus or replays. In Local mode, the next player's timer starts when they select **Continue**. An accepted Undo restores the previous turn's remaining time.
 
@@ -251,25 +251,25 @@ Notes are **private** and can be edited during either player's turn without affe
 
 | Control | Function |
 | --- | --- |
-| Hover over a piece | View its known role and abilities |
-| Left-click a friendly piece | Select or deselect it |
-| Click a destination or drag a piece onto it | Move, kill, frisk, or reinforce |
-| Right-click a friendly Castle with the Shogun selected | Restore Castle Walls |
-| Right-click the Shogun with an eligible piece selected | Open spirit menu |
-| Right-click an enemy piece | Open its notes |
-| Click an unrevealed enemy after Daimyo infiltration | Reveal that piece |
-| Left / Right arrows | Browse replay history |
-| Replay timeline and playback controls | Browse replay history or toggle autoplay |
-| Live or click outside the replay controls | Return to the live board during a match |
-| Back | Return to the replay menu when viewing a saved replay |
-| Space | Toggle autoplay in online or saved replays |
-| Space / Enter | Pass View or Continue in Local mode |
-| T | Open or toggle chat in online mode, when not typing |
-| Replay icon | Open the replay menu |
-| Rulebook icon | Open the in-game Rulebook |
-| Ctrl / Cmd + F | Search the Rulebook while it is open |
-| Enter / Shift + Enter | Find the next or previous match in the Rulebook |
-| Esc | Close the active menu, return from replay, or request to concede or leave the match |
+| Hover over a piece | View its known role and abilities. |
+| Left-click a friendly piece | Select or deselect it. |
+| Click a destination or drag a piece onto it | Move, kill, frisk, or reinforce. |
+| Right-click a friendly Castle with the Shogun selected | Restore Castle Walls. |
+| Right-click the Shogun with an eligible piece selected | Open spirit menu. |
+| Right-click an enemy piece | Open its notes. |
+| Click an unrevealed enemy after Daimyo infiltration | Reveal that piece. |
+| Left / Right arrows | Browse replay history. |
+| Replay timeline and playback controls | Browse replay history or toggle autoplay. |
+| Live or click outside the replay controls | Return to the live board during a match. |
+| Back | Return to the replay menu when viewing a saved replay. |
+| Space | Toggle autoplay in online or saved replays. |
+| Space / Enter | Pass View or Continue in Local mode. |
+| T | Open or toggle chat in online mode, when not typing. |
+| Replay icon | Open the replay menu. |
+| Rulebook icon | Open the in-game Rulebook. |
+| Ctrl / Cmd + F | Search the Rulebook while it is open. |
+| Enter / Shift + Enter | Find the next or previous match in the Rulebook. |
+| Esc | Close the active menu, return from replay, or request to concede or leave the match. |
 
 ## **Board editor**
 
@@ -283,15 +283,15 @@ A valid board must have:
 
 | Control | Function |
 | --- | --- |
-| Click or drag with a tile tool | Place tile |
-| Click two tiles with Path or Trench selected | Toggle their connection |
-| Drag with Path or Trench selected | Connect consecutive tiles along the stroke |
-| Right-click or right-drag | Erase tiles and their connections without changing tools |
-| Click the selected tool again | Deselects tool, left-click or drag now erases |
-| Left / Right arrows | Cycle through tools, including no selection |
-| Ctrl / Cmd + Z | Undo |
-| Ctrl / Cmd + Y or Ctrl / Cmd + Shift + Z | Redo |
-| Enter | Validate the battlefield |
-| Esc | Cancel an unfinished connection or leave the editor |
+| Click or drag with a tile tool | Place tile. |
+| Click two tiles with Path or Trench selected | Toggle their connection. |
+| Drag with Path or Trench selected | Connect consecutive tiles along the stroke. |
+| Right-click or right-drag | Erase tiles and their connections without changing tools. |
+| Click the selected tool again | Deselects tool, left-click or drag now erases. |
+| Left / Right arrows | Cycle through tools, including no selection. |
+| Ctrl / Cmd + Z | Undo. |
+| Ctrl / Cmd + Y or Ctrl / Cmd + Shift + Z | Redo. |
+| Enter | Validate the battlefield. |
+| Esc | Cancel an unfinished connection or leave the editor. |
 
 **Protected boards cannot be overwritten or deleted**, but can be opened and saved under a new name using **Save As**. Select a saved custom board in Host or Local mode to play on it.
