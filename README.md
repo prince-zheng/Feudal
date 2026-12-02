@@ -34,8 +34,8 @@ Download the appropriate ZIP from the [latest release](https://github.com/prince
 
 | Platform | Download |
 | --- | --- |
-| macOS (Apple Silicon) | `Feudal-macos-arm64.zip` |
-| Windows (64-bit Intel/AMD) | `Feudal-windows-x64.zip` |
+| **macOS (Apple Silicon)** | `Feudal-macos-arm64.zip` |
+| **Windows (64-bit Intel/AMD)** | `Feudal-windows-x64.zip` |
 
 Extract the entire ZIP into a writable folder and launch Feudal from that folder. Keep the application, installation marker, and accompanying data and libraries together. A compatible Java runtime is required.
 
@@ -47,8 +47,8 @@ Settings, custom boards, saved replays, and reconnection credentials are stored 
 
 | Platform | User data folder |
 | --- | --- |
-| macOS | `~/Library/Application Support/Feudal/` |
-| Windows | `%APPDATA%\Feudal\` |
+| **macOS** | `~/Library/Application Support/Feudal/` |
+| **Windows** | `%APPDATA%\Feudal\` |
 
 Custom boards and saved replays are stored in the `Boards` and `Replays` folders, respectively. Existing user data is migrated automatically when updating from older releases. User data is preserved when updating or reinstalling Feudal.
 
@@ -237,7 +237,7 @@ Select **Save Replay** after a match ends to save the replay as a *Personal Repl
 
 ### **Notes**
 
-*Right-click* an enemy piece to open its notes. Multiple suspected roles can be selected, and clicking a selected role deselects it. The suspected roles replace **Hidden** when hovering over the piece (e.g. *Samurai/Ashigaru/Ninja?*). Once the piece is revealed, its actual role is shown instead and darkened in the notes panel.
+*Right-click* an enemy piece to open its notes. Multiple suspected roles can be selected, and clicking a selected role deselects it. The suspected roles replace **Hidden** when hovering over the piece (e.g. *Samurai/Ashigaru/Ninja?*). Once the piece is revealed, its actual role is shown instead.
 
 Additional notes can be written in the same panel. Drag the heading to move the panel or drag its bottom-right corner to resize it.
 
@@ -251,25 +251,25 @@ Notes are **private** and can be edited during either player's turn without affe
 
 | Control | Function |
 | --- | --- |
-| Hover over a piece | View its known role and abilities. |
-| Left-click a friendly piece | Select or deselect it. |
-| Click a destination or drag a piece onto it | Move, kill, frisk, or reinforce. |
-| Right-click a friendly Castle with the Shogun selected | Restore Castle Walls. |
-| Right-click the Shogun with an eligible piece selected | Open spirit menu. |
-| Right-click an enemy piece | Open its notes. |
-| Click an unrevealed enemy after Daimyo infiltration | Reveal that piece. |
-| Left / Right arrows | Browse replay history. |
-| Replay timeline and playback controls | Browse replay history or toggle autoplay. |
-| Live or click outside the replay controls | Return to the live board during a match. |
-| Back | Return to the replay menu when viewing a saved replay. |
-| Space | Toggle autoplay in online or saved replays. |
-| Space / Enter | Pass View or Continue in Local mode. |
-| T | Open or toggle chat in online mode, when not typing. |
-| Replay icon | Open the replay menu. |
-| Rulebook icon | Open the in-game Rulebook. |
-| Ctrl / Cmd + F | Search the Rulebook while it is open. |
-| Enter / Shift + Enter | Find the next or previous match in the Rulebook. |
-| Esc | Close the active menu, return from replay, or request to concede or leave the match. |
+| Hover over a piece | View its known role and abilities |
+| Left-click a friendly piece | Select or deselect it |
+| Click a destination or drag a piece onto it | Move, kill, frisk, or reinforce |
+| Right-click a friendly Castle with the Shogun selected | Restore Castle Walls |
+| Right-click the Shogun with an eligible piece selected | Open spirit menu |
+| Right-click an enemy piece | Open its notes |
+| Click an unrevealed enemy after Daimyo infiltration | Reveal that piece |
+| Left / Right arrows | Browse replay history |
+| Replay timeline and playback controls | Browse replay history or toggle autoplay |
+| Live or click outside the replay controls | Return to the live board during a match |
+| Back | Return to the replay menu when viewing a saved replay |
+| Space | Toggle autoplay in online or saved replays |
+| Space / Enter | Pass View or Continue in Local mode |
+| T | Open or toggle chat in online mode, when not typing |
+| Replay icon | Open the replay menu |
+| Rulebook icon | Open the in-game Rulebook |
+| Ctrl / Cmd + F | Search the Rulebook while it is open |
+| Enter / Shift + Enter | Find the next or previous match in the Rulebook |
+| Esc | Close the active menu, return from replay, or request to concede or leave the match |
 
 ## **Board editor**
 
@@ -283,15 +283,15 @@ A valid board must have:
 
 | Control | Function |
 | --- | --- |
-| Click or drag with a tile tool | Place tile. |
-| Click two tiles with Path or Trench selected | Toggle their connection. |
-| Drag with Path or Trench selected | Connect consecutive tiles along the stroke. |
-| Right-click or right-drag | Erase tiles and their connections without changing tools. |
-| Click the selected tool again | Deselects tool, left-click or drag now erases. |
-| Left / Right arrows | Cycle through tools, including no selection. |
-| Ctrl / Cmd + Z | Undo. |
-| Ctrl / Cmd + Y or Ctrl / Cmd + Shift + Z | Redo. |
-| Enter | Validate the battlefield. |
-| Esc | Cancel an unfinished connection or leave the editor. |
+| Click or drag with a tile tool | Place tile |
+| Click two tiles with Path or Trench selected | Toggle their connection |
+| Drag with Path or Trench selected | Connect consecutive tiles along the stroke |
+| Right-click or right-drag | Erase tiles and their connections without changing tools |
+| Click the selected tool again | Deselects tool, left-click or drag now erases |
+| Left / Right arrows | Cycle through tools, including no selection |
+| Ctrl / Cmd + Z | Undo |
+| Ctrl / Cmd + Y or Ctrl / Cmd + Shift + Z | Redo |
+| Enter | Validate the battlefield |
+| Esc | Cancel an unfinished connection or leave the editor |
 
 **Protected boards cannot be overwritten or deleted**, but can be opened and saved under a new name using **Save As**. Select a saved custom board in Host or Local mode to play on it.
