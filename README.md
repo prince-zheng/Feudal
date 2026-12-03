@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.1.6
+**Rules version:** v1.2.0
 
 [Download Feudal](https://github.com/prince-zheng/Feudal/releases/latest)
 
@@ -26,7 +26,7 @@ Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strate
 ### **System Requirements**
 - macOS (Apple Silicon) or Windows (x64)
 - Java 17 or newer (Java 21 recommended)
-- Internet connection for online multiplayer and updates
+- Internet connection for Public and Private lobbies and updates
 
 ### **Installation**
 
@@ -54,19 +54,26 @@ Custom boards and saved replays are stored in the `Boards` and `Replays` folders
 
 ### **Playing a match**
 
-| Mode | Instructions |
-| --- | --- |
-| **Host** | Select a battlefield and port, then start hosting. Share your reachable IP address and port with the other player. |
-| **Join** | Enter the host's IP address and port, then connect. |
-| **Local** | Select a battlefield and start a two-player match on the same device. No network connection is needed. |
+In the **Host** tab, select a lobby type, board, and turn time limit, then start hosting.
 
-The default port is `21826`. Online players must use the same release and be able to reach each other over a trusted network, such as a shared local network or a private virtual network. The host must keep Feudal running throughout the match.
+| Lobby type | Instructions |
+| --- | --- |
+| **Public** | Create a lobby listed in Public Rooms. Other players can join from the list or enter its four-letter room code. |
+| **Private** | Create an unlisted lobby and share its four-letter room code with the other player. The host must approve join requests. |
+| **Direct IP** | Share your reachable IP address with the other player. |
+| **Local** | Start a two-player match on the same device. No network connection is needed. |
+
+In the **Join** tab, enter a room code, IP address, or hostname, then select **Join**. You can also select an available lobby from **Public Rooms** or select **Join Random Game** to join a random available public lobby. Room codes are not case-sensitive.
+
+Public and Private lobbies use a Cloudflare-hosted relay and do not require port forwarding or a private virtual network. Direct IP uses port `21826` and requires both players to be able to reach each other over a trusted network, such as a shared local network or a private virtual network. Online players must use the same release, build, and network protocol. The host must keep Feudal running throughout the match.
+
+Enter a **Display Name** of up to 24 characters in the Host or Join tab. Names may contain letters, numbers, spaces, underscores, and hyphens. Names do not have to be unique, and no account is needed. If left blank, the name defaults to Guest. The display name is ignored in Local mode.
 
 In Local mode, the current player's view remains visible after their turn. Select **Pass View** or press **Space** or **Enter** to hide the board. The next player selects **Continue** or presses either key again to see their own perspective. Passing the view does not pass the turn.
 
 ## **Game setup**
 
-The two factions are **Shinto** and **Buddhist**. Shinto moves first.
+The two factions are **Shinto** and **Buddhist**. Shinto moves first. In online matches, factions are randomly assigned once both players are connected.
 
 Each faction has six pieces: Fox, Koi, Dragon, Phoenix, Crane, and Deer. Each piece is randomly assigned one of the six roles, with **exactly one of every role per faction**. The identity of a piece does not determine its role. Each Ninja is also randomly assigned a specialization, and the two opposing Ninjas cannot have the same special role.
 
@@ -81,21 +88,40 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | Tile | Appearance | Function |
 | --- | --- | --- |
 | **Field** | White | N/A |
-| **Base** | Black | Starting position and friendly reinforcement destination. |
-| **Castle** | Black with crown | Starting position, friendly reinforcement destination, and enemy infiltration target. |
-| **Castle Wall** | Black with striped crown | A protected castle tile that prevents enemy entry and actions. |
-| **Portal** | Black and white swirl | Permits movement to any other portal without movement cost. |
+| **Base** | Black | Starting position and friendly reinforcement destination |
+| **Castle** | Black with crown | Starting position, friendly reinforcement destination, and enemy infiltration target |
+| **Castle Wall** | Black with striped crown | A protected castle tile that prevents enemy entry and actions |
+| **Portal** | Black and white swirl | Permits movement to any other portal without movement cost |
+| **Windbooster** | White with plus sign | Increases the wind level by one while activated |
+| **Windstopper** | White with minus sign | Decreases the wind level by one while activated |
 
 | Connection | Appearance | Direct | Function |
 | --- | --- | --- | --- |
 | **Path** | Solid | Yes | N/A |
 | **Trench** | Dashed | No | N/A |
+| **Wind Path** | Wavy | Yes | Movement depends on the wind level |
 
-- Moving across a connection costs one movement point.
-- Pieces are considered **directly adjacent** if there is a direct connection between the tiles they occupy.
+- Moving across a connection costs one movement point, except when crossing a Wind Path during Turbo Winds without Tengu possession.
+- Pieces are considered **directly adjacent** if there is a direct connection between the tiles they occupy. Adjacency through Wind Paths depends on their currently permitted directions.
 - Pieces normally cannot move through occupied tiles.
 - Pieces starting on a Castle or Castle Wall *at the very beginning of the game* have a default movement of 1-2 tiles, regardless of role.
 - The same complete game state may occur **at most three times**. An action that would produce a fourth occurrence is illegal.
+
+### **Wind level**
+
+The wind level is shared by both factions and starts at 1. It increases by one for each activated Windbooster and decreases by one for each activated Windstopper.
+
+| Wind level | Name | Wind Path appearance | Movement |
+| --- | --- | --- | --- |
+| -1 | Reversed Winds | Reversed arrowhead | Against the original direction |
+| 0 | Gentle Winds | Arrowheads on both ends | In either direction |
+| 1 | Active Winds | Single arrowhead | In the original direction |
+| 2 | Turbo Winds | Double arrowhead | In the original direction without movement cost |
+| 3 | Overbearing Winds | No arrowheads | No movement across Wind Paths |
+
+Windboosters and Windstoppers can only be activated when they are occupied by a piece that started on a Castle or Castle Wall *at the very beginning of the game*. The tile's effect ends when the piece moves away or is captured. Passing through a tile does not activate it. Movement uses the wind level at the start of the action, and the wind level is updated after the action is completed. All other pieces treat these tiles as Fields.
+
+Wind Paths cannot connect orthogonally adjacent tiles. Pieces possessed by Tengu treat Wind Paths as normal Paths, regardless of the wind level.
 
 ## **Roles**
 
@@ -169,7 +195,7 @@ A faction may sacrifice its living, *unrevealed* Shogun to summon a spirit that 
 | Spirit | Ability |
 | --- | --- |
 | **Yokai** | Move 1-3 tiles per turn. |
-| **Tengu** | Move through occupied tiles and ignore Castle Walls. |
+| **Tengu** | Move through occupied tiles; ignore Castle Wall and Wind Path functions. |
 
 **Only one spirit** can be active across the entire battlefield at a time. When its host is killed, the spirit disappears.
 
@@ -221,19 +247,27 @@ A faction wins as soon as it satisfies an applicable win condition.
 
 ### **Turn time limit**
 
-In Host or Local mode, select a turn time limit of 10 seconds, 20 seconds, 30 seconds, 1 minute, 2 minutes, a custom time limit (up to 59:59), or Unlimited (default). The custom time limit is 5 minutes if left blank. The timer resets at the start of each turn. A player must complete their action before time runs out.
+In the Host tab, select a turn time limit of 10 seconds, 20 seconds, 30 seconds, 1 minute, 2 minutes, a custom time limit (up to 59:59), or Unlimited (default). The custom time limit is 5 minutes if left blank. The timer resets at the start of each turn. A player must complete their action, including any required revelation, before time runs out.
 
 The timer continues while viewing menus or replays. In Local mode, the next player's timer starts when they select **Continue**. An accepted Undo restores the previous turn's remaining time.
 
 ### **Disconnects**
 
-**Online matches pause if a player disconnects.** The disconnected player can automatically reconnect while the original host remains running. Rejoining manually using the same host address and port can also restore a reserved seat when the original local credentials are retained. Closing the host ends the match. Leaving a completed match requires confirmation.
+**Online matches pause if a player disconnects.** The disconnected player can automatically reconnect while the original host remains running and the reconnection reservation is valid. Rejoining manually using the same room code or host address can also restore a reserved seat when the original local credentials are retained. Leaving a completed match requires confirmation.
+
+If a player leaves after a match ends, the remaining player returns to the waiting screen after 5 seconds. In Public and Private lobbies, the room code, board, and turn time limit are retained, and the remaining player becomes the host. Public lobbies are listed again in Public Rooms. Private lobbies still require host approval. In Direct IP lobbies, the lobby reopens only if the original host remains. A new match begins with randomly assigned factions once another player joins.
 
 ### **Replay**
 
 **Replay** lets players review previous states from their own perspective without changing the game. It does not reveal previously hidden enemy information unless both players agree to reveal all pieces after the match ends.
 
-Select **Save Replay** after a match ends to save the replay as a *Personal Replay*, or a *Public Replay* if all pieces have been revealed. Saved replays can be played, renamed, or deleted from the replay menu. Use the timeline or playback controls to browse the replay manually or automatically.
+Select **Save Replay** after a match ends to save the replay as a *Personal Replay*, or a *Public Replay* if all pieces have been revealed. Personal replays are shown in black, and Public replays are shown in red. Saved replays include the display names of both players, or their faction names in Local mode. The default filename follows the format `Shinto vs Buddhist Board Name Personal/Public Date Time`, with the corresponding display names and replay type substituted.
+
+Saved replays can be played, renamed, or deleted from the replay menu. Use the timeline or playback controls to browse the replay manually or automatically.
+
+### **Chat**
+
+Select **Chat** or press **T** to open chat in an online match. Select **Mute** to stop receiving the opponent's chat messages and **Unmute** to receive them again.
 
 ### **Notes**
 
@@ -251,25 +285,23 @@ Notes are **private** and can be edited during either player's turn without affe
 
 | Control | Function |
 | --- | --- |
-| Hover over a piece | View its known role and abilities. |
-| Left-click a friendly piece | Select or deselect it. |
-| Click a destination or drag a piece onto it | Move, kill, frisk, or reinforce. |
-| Right-click a friendly Castle with the Shogun selected | Restore Castle Walls. |
-| Right-click the Shogun with an eligible piece selected | Open spirit menu. |
-| Right-click an enemy piece | Open its notes. |
-| Click an unrevealed enemy after Daimyo infiltration | Reveal that piece. |
-| Left / Right arrows | Browse replay history. |
-| Replay timeline and playback controls | Browse replay history or toggle autoplay. |
-| Live or click outside the replay controls | Return to the live board during a match. |
-| Back | Return to the replay menu when viewing a saved replay. |
-| Space | Toggle autoplay in online or saved replays. |
-| Space / Enter | Pass View or Continue in Local mode. |
-| T | Open or toggle chat in online mode, when not typing. |
-| Replay icon | Open the replay menu. |
-| Rulebook icon | Open the in-game Rulebook. |
-| Ctrl / Cmd + F | Search the Rulebook while it is open. |
-| Enter / Shift + Enter | Find the next or previous match in the Rulebook. |
-| Esc | Close the active menu, return from replay, or request to concede or leave the match. |
+| Hover over a piece | View its known role and abilities |
+| Left-click a friendly piece | Select or deselect it |
+| Click a destination or drag a piece onto it | Move, kill, frisk, or reinforce |
+| Right-click a friendly Castle with the Shogun selected | Restore Castle Walls |
+| Right-click the Shogun with an eligible piece selected | Open spirit menu |
+| Right-click an enemy piece | Open its notes |
+| Click an unrevealed enemy after Daimyo infiltration | Reveal that piece |
+| Left / Right arrows | Browse replay history |
+| Replay timeline and playback controls | Browse replay history or toggle autoplay |
+| Live or click outside the replay controls | Return to the live board during a match |
+| Back | Return to the replay menu when viewing a saved replay |
+| Space | Toggle autoplay in online or saved replays |
+| Space / Enter | Pass View or Continue in Local mode |
+| T | Open or toggle chat in online mode, when not typing |
+| Ctrl / Cmd + F | Search the Rulebook while it is open |
+| Enter / Shift + Enter | Find the next or previous match in the Rulebook |
+| Esc | Close the active menu, return from replay, or request to concede or leave the match |
 
 ## **Board editor**
 
@@ -279,19 +311,26 @@ A valid board must have:
 
 - A nonempty title and dimensions between 1 and 15 tiles on each axis.
 - Exactly four Bases and two Castle or Castle Wall tiles on each faction's side.
-- Every existing tile connected to the rest of the battlefield through paths or trenches. *Portal jumps alone do not satisfy this requirement.*
+- At most two Windboosters and two Windstoppers per battlefield.
+- No Wind Paths between orthogonally adjacent tiles.
+- Every existing tile connected to the rest of the battlefield through paths, trenches, or Wind Paths, ignoring wind direction for validation. *Portal jumps alone do not satisfy this requirement.*
 
 | Control | Function |
 | --- | --- |
-| Click or drag with a tile tool | Place tile. |
-| Click two tiles with Path or Trench selected | Toggle their connection. |
-| Drag with Path or Trench selected | Connect consecutive tiles along the stroke. |
-| Right-click or right-drag | Erase tiles and their connections without changing tools. |
-| Click the selected tool again | Deselects tool, left-click or drag now erases. |
-| Left / Right arrows | Cycle through tools, including no selection. |
-| Ctrl / Cmd + Z | Undo. |
-| Ctrl / Cmd + Y or Ctrl / Cmd + Shift + Z | Redo. |
-| Enter | Validate the battlefield. |
-| Esc | Cancel an unfinished connection or leave the editor. |
+| Click or drag with a tile tool | Place tile |
+| Click two tiles with Path or Trench selected | Toggle their connection |
+| Drag with Path or Trench selected | Connect consecutive tiles along the stroke |
+| Click two tiles or drag with Wind Path selected | Connect the first tile to the last tile in the selected direction |
+| Right-click or right-drag | Erase tiles and their connections without changing tools |
+| Click the selected tool again | Deselect the tool; left-click or drag to erase |
+| Left / Right arrows | Cycle through tools, including no selection |
+| Ctrl / Cmd + Z | Undo |
+| Ctrl / Cmd + Y or Ctrl / Cmd + Shift + Z | Redo |
+| Ctrl / Cmd + S | Save |
+| Ctrl / Cmd + Shift + S | Save As |
+| Enter | Validate the battlefield |
+| Esc | Cancel an unfinished connection or leave the editor |
 
-**Protected boards cannot be overwritten or deleted**, but can be opened and saved under a new name using **Save As**. Select a saved custom board in Host or Local mode to play on it.
+When saving an untitled battlefield under a new filename, its display title is set to that filename automatically.
+
+**Protected boards cannot be overwritten or deleted**, but can be opened and saved under a new name using **Save As**. Select a saved custom board in the Host tab to play on it.
