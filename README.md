@@ -99,7 +99,7 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | --- | --- | --- | --- |
 | **Path** | Solid | Yes | N/A |
 | **Trench** | Dashed | No | N/A |
-| **Wind Path** | Wavy | Yes | Movement depends on the wind level |
+| **Wind Path** | Wavy | Yes (directional) | Movement depends on the wind level |
 
 - Moving across a connection costs one movement point, except when crossing a Wind Path during Turbo Winds without Tengu possession.
 - Pieces are considered **directly adjacent** if there is a direct connection between the tiles they occupy. Adjacency through Wind Paths depends on their currently permitted directions.
