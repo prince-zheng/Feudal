@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.2.3
+**Rules version:** v1.2.4
 
 [Download Feudal](https://github.com/prince-zheng/Feudal/releases/latest)
 
@@ -18,6 +18,7 @@ Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strate
 - [Castle infiltration](#castle-infiltration)
 - [Win conditions](#win-conditions)
 - [Match rules](#match-rules)
+- [Statistics](#statistics)
 - [Controls](#controls)
 - [Board editor](#board-editor)
 
@@ -39,11 +40,11 @@ Download the appropriate ZIP from the [releases page](https://github.com/prince-
 
 Extract the entire ZIP into a writable folder and launch Feudal. On macOS, `Feudal.app` is self-contained and can be moved out of the Feudal folder, including into Applications. On Windows, keep the application, installation marker, and accompanying data and libraries together. A compatible Java runtime is included in the packaged downloads.
 
-Feudal checks for updates automatically. You can also select **Check for Updates** in Settings or click the version number on the main menu to check for updates and view release notes. Updates may include required intermediate versions or special editions. **Install v1.2.2 to support future automatic updates on macOS.** Automatic updates require a writable installation; on macOS, move the application to its intended location in Finder if macOS launches it from a temporary location.
+Feudal checks for updates automatically. You can also select **Check for Updates** in Settings or click the version number on the main menu to check for updates and view release notes. Updates may include required intermediate versions or special editions. Legacy macOS installations may require a manual installation of the latest release to support future automatic updates.
 
 ### **User data**
 
-Settings, custom boards, saved replays, and reconnection credentials are stored separately from the installation.
+Settings, custom boards, saved replays, statistics, player identities, and reconnection credentials are stored separately from the installation.
 
 | Platform | User data folder |
 | --- | --- |
@@ -283,6 +284,25 @@ Notes are **private** and can be edited during either player's turn without affe
 **Legal-action indicators** are red dots. The **last-action indicators** are boxes, which are black for movement, red for killing, blue for frisking, green for reinforcement, and purple for possession.
 
 In online matches, **ping indicators** appear beside both players’ display names. Hover over an indicator to view the corresponding ping in milliseconds. Hover over your own indicator to also view the response time of your last action.
+
+## **Statistics**
+
+Select **Statistics** on the main menu to view your performance across completed online matches.
+
+| Tab | Contents |
+| --- | --- |
+| **Overview** | Overall performance, winning streaks, win conditions, and match details |
+| **Gameplay** | Actions, factions, and turn time limits |
+| **Roles** | Role performance, specializations, and spirits |
+| **Boards** | Performance on individual battlefields |
+| **Opponents** | Performance against individual opponents |
+| **History** | Individual match records |
+
+Statistics are recorded automatically for completed online matches. Local matches and playtests are excluded, and saved replays do not contribute to statistics.
+
+Statistics are stored locally and preserved across updates. Opponents are identified by persistent player identities rather than display names whenever possible.
+
+Select **Clear Statistics** to permanently delete recorded statistics without affecting settings, custom boards, saved replays, or your player identity.
 
 ## **Controls**
 
