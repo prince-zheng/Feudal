@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "platforms": {
+    "macos-arm64": {
+      "target": {
+        "tag": "latest",
+        "mode": "automatic"
+      },
+      "bridges": []
+    },
+    "windows-x64": {
+      "target": {
+        "tag": "latest",
+        "mode": "automatic"
+      },
+      "bridges": []
+    }
+  }
+}
