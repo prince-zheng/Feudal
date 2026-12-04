@@ -209,7 +209,7 @@ A faction may sacrifice its living, *unrevealed* Shogun to summon a spirit that 
 | --- | --- |
 | **Yokai** | Move 1-3 tiles per turn. |
 | **Tengu** | Move through occupied tiles; ignore Castle Wall, Wind Path, and Water functions. |
-| **Kappa** | Move between Water tiles without movement cost, occupy Water without a ship, and cannot be killed while on Water. Kappa can leave Water only directly from its starting tile during a movement action. |
+| **Kappa** | Cannot be killed while on Water, move between Water tiles without movement cost but cannot leave Water after entering or traversing it in the same turn, and occupy Water without a ship |
 
 **Only one spirit** can be active across the entire battlefield at a time. When its host is killed, the spirit disappears.
 
