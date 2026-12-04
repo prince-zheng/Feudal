@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.3.1
+**Rules version:** v1.3.2
 
 [Download Feudal](https://github.com/prince-zheng/Feudal/releases/latest)
 
@@ -213,7 +213,7 @@ A faction may sacrifice its living, *unrevealed* Shogun to summon a spirit that 
 
 **Only one spirit** can be active across the entire battlefield at a time. When its host is killed, the spirit disappears.
 
-To summon, select the piece that will be possessed, *right-click* the Shogun, and choose one of the spirits. Kappa is only available when the Shogun occupies a Water Shrine and the piece being possessed has occupied Water for at least three consecutive turns of its faction. 
+To summon, select the piece that will be possessed, *right-click* the Shogun, and choose one of the spirits. Kappa is only available when the Shogun has occupied Water for at least three consecutive turns of its faction and the piece being possessed occupies a Water Shrine. 
 
 ### **Danger**
 
@@ -278,11 +278,11 @@ If a player leaves after a match ends, the remaining player returns to the waiti
 
 Select **Save Replay** after a match ends to save the replay as a *Personal Replay*, or a *Public Replay* if all pieces have been revealed. Personal replays are shown in black, and Public replays are shown in red. Saved replays include the display names of both players, or their faction names in Local mode. The default filename follows the format `Shinto vs Buddhist Board Name Personal/Public Date Time`, with the corresponding display names and replay type substituted.
 
-Saved replays can be played, renamed, or deleted from the replay library using the play, pencil, and trash icons, respectively. Click a replay to select it and click it again to view it. Multiple replays can be selected by dragging or holding Shift while clicking. Use the search field to find replays by filename and scroll or drag the scrollbar to browse the library. Use the timeline or playback controls to browse a replay manually or automatically.
+Saved replays can be played, renamed, or deleted from the replay library using the play, pencil, and trash icons, respectively. Click a replay to select it and click it again to view it. Multiple replays can be selected by dragging or holding Shift while clicking. Use the search field to find replays by filename and scroll or drag the scrollbar to browse the library. Use the timeline or playback controls to browse a replay manually or automatically. Click the playback speed multiplier to cycle through 0.5×, 1×, 2×, and 4×. The selected speed is remembered and applies to both replay viewers.
 
 ### **Chat**
 
-Select **Chat** or press **T** to open chat in an online match. Select **Mute** to stop receiving the opponent's chat messages and **Unmute** to receive them again.
+Select **Chat** or press **T** to open chat in an online match. Select **Mute** to stop receiving the opponent's chat messages and **Unmute** to receive them again. The chat panel displays a typing indicator while the opponent is actively editing a message; it disappears after inactivity, sending, or disconnection.
 
 ### **Notes**
 
