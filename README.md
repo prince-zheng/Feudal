@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.2.4
+**Rules version:** v1.3.0
 
 [Download Feudal](https://github.com/prince-zheng/Feudal/releases/latest)
 
@@ -25,7 +25,7 @@ Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strate
 ## **Getting started**
 
 ### **System Requirements**
-- macOS (Apple Silicon) or Windows (x64)
+- macOS (Apple Silicon or Intel 64-bit) or Windows (x64)
 - Java 17 or newer (Java 21 recommended) if using an external Java runtime
 - Internet connection for Public and Private lobbies and updates
 
@@ -36,11 +36,12 @@ Download the appropriate ZIP from the [releases page](https://github.com/prince-
 | Platform | Download |
 | --- | --- |
 | **macOS (Apple Silicon)** | `Feudal-macos-arm64.zip` |
+| **macOS (Intel 64-bit)** | `Feudal-macos-x64.zip` |
 | **Windows (64-bit Intel/AMD)** | `Feudal-windows-x64.zip` |
 
 Extract the entire ZIP into a writable folder and launch Feudal. On macOS, `Feudal.app` is self-contained and can be moved out of the Feudal folder, including into Applications. On Windows, keep the application, installation marker, and accompanying data and libraries together. A compatible Java runtime is included in the packaged downloads.
 
-Feudal checks for updates automatically. You can also select **Check for Updates** in Settings or click the version number on the main menu to check for updates and view release notes. Updates may include required intermediate versions or special editions. Legacy macOS installations may require a manual installation of the latest release to support future automatic updates.
+Feudal checks for updates automatically. Enable **Include prerelease updates** in Settings to receive alpha, preview, beta, and release candidate builds as well as stable releases. Disabling it does not downgrade an installed prerelease. You can also select **Check for Updates** in Settings or click the version number on the main menu to check for updates and view release notes. Updates may include required intermediate versions or special editions. Legacy macOS installations may require a manual installation of the latest release to support future automatic updates. Automatic updates require a writable installation; on macOS, move the application to its intended location in Finder if macOS launches it from a temporary location.
 
 ### **User data**
 
@@ -93,8 +94,10 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Castle** | Black with crown | Starting position, friendly reinforcement destination, and enemy infiltration target |
 | **Castle Wall** | Black with striped crown | A protected castle tile that normally prevents enemy entry and actions |
 | **Portal** | Black and white swirl | Permits movement to any other portal without movement cost |
-| **Windbooster** | White with plus sign | Increases the wind level by one while activated |
-| **Windstopper** | White with minus sign | Decreases the wind level by one while activated |
+| **Wind Shrine (+)** | Shrine ring with plus sign | Increases the wind level by one while activated |
+| **Wind Shrine (-)** | Shrine ring with minus sign | Decreases the wind level by one while activated |
+| **Water Shrine** | Shrine ring with anchor | Permits entry onto Water |
+| **Water** | Circular breaking wave | Aquatic terrain |
 
 | Connection | Appearance | Direct | Function |
 | --- | --- | --- | --- |
@@ -102,16 +105,28 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Trench** | Dashed | No | Permits movement through enemy Castle Walls |
 | **Wind Path** | Wavy | Yes (directional) | Movement depends on the wind level |
 
-- Moving across a connection costs one movement point, except when crossing a Wind Path during Turbo Winds without Tengu possession.
+- Moving across a connection costs one movement point, except when crossing a Wind Path during Turbo Winds without Tengu possession or when Kappa moves between Water tiles.
 - Pieces are considered **directly adjacent** if there is a direct connection between the tiles they occupy. Adjacency through Wind Paths depends on their currently permitted directions.
 - Pieces normally cannot move through occupied tiles.
 - Pieces can enter enemy Castle Walls through Trenches without destroying the walls.
 - Pieces starting on a Castle or Castle Wall *at the very beginning of the game* have a default movement of 1-2 tiles, regardless of role.
 - The same complete game state may occur **at most three times**. An action that would produce a fourth occurrence is illegal.
 
+### **Official boards**
+
+| Board | Dimensions | Features |
+| --- | --- | --- |
+| **Hachiman Battlefield** | 6 × 10 | Castle Walls and Portals |
+| **Fujin Valley** | 8 × 10 | Portals, Wind Paths, and Wind Shrines |
+| **Ryujin Islands** | 8 × 11 | Water, Water Shrines, and Wind Paths |
+
+### **Water**
+
+Pieces may enter Water only from a Water Shrine or another Water tile and may leave Water through any otherwise legal connection. Each faction has one ship, so at most one ordinary piece may occupy or traverse Water at a time. Tengu ignores Water entry and ship restrictions. Kappa ignores the ship limit but must use a Water Shrine to enter from land. Kills that require entry onto Water follow these same restrictions. Frisking and Shogun danger follow the usual direct-connection rules, except that ordinary land cannot interact in either way toward Water unless the acting piece is possessed by Tengu. Frisking and danger toward Water also require ship availability, subject to the Tengu and Kappa exemptions.
+
 ### **Wind level**
 
-The wind level is shared by both factions and starts at 1. It increases by one for each activated Windbooster and decreases by one for each activated Windstopper.
+The wind level is shared by both factions and starts at 1. It increases by one for each activated Wind Shrine (+) and decreases by one for each activated Wind Shrine (-).
 
 | Wind level | Name | Wind Path appearance | Movement |
 | --- | --- | --- | --- |
@@ -121,7 +136,7 @@ The wind level is shared by both factions and starts at 1. It increases by one f
 | 2 | Turbo Winds | Double arrowhead | In the original direction without movement cost |
 | 3 | Overbearing Winds | No arrowheads | No movement across Wind Paths |
 
-Windboosters and Windstoppers can only be activated when they are occupied by a piece that started on a Castle or Castle Wall *at the very beginning of the game*. The tile's effect ends when the piece moves away or is captured. Passing through a tile does not activate it. Movement uses the wind level at the start of the action, and the wind level is updated after the action is completed. All other pieces treat these tiles as Fields.
+Positive and negative Wind Shrines can only be activated when they are occupied by a piece that started on a Castle or Castle Wall *at the very beginning of the game*. The tile's effect ends when the piece moves away or is captured. Passing through a tile does not activate it. Movement uses the wind level at the start of the action, and the wind level is updated after the action is completed. All other pieces treat these tiles as Fields.
 
 Wind Paths cannot connect orthogonally adjacent tiles. Pieces possessed by Tengu treat Wind Paths as normal Paths, regardless of the wind level.
 
@@ -197,15 +212,16 @@ A faction may sacrifice its living, *unrevealed* Shogun to summon a spirit that 
 | Spirit | Ability |
 | --- | --- |
 | **Yokai** | Move 1-3 tiles per turn. |
-| **Tengu** | Move through occupied tiles; ignore Castle Wall and Wind Path functions. |
+| **Tengu** | Move through occupied tiles; ignore Castle Wall, Wind Path, and Water functions. |
+| **Kappa** | Move between Water tiles without movement cost, occupy Water without a ship, and cannot be killed while on Water. |
 
 **Only one spirit** can be active across the entire battlefield at a time. When its host is killed, the spirit disappears.
 
-To summon, select the piece that will be possessed, *right-click* the Shogun, and choose one of the spirits.
+To summon, select the piece that will be possessed, *right-click* the Shogun, and choose one of the spirits. Kappa is only available when the Shogun occupies a Water Shrine and the piece being possessed occupies Water. 
 
 ### **Danger**
 
-A Shogun is **in danger** if there is an enemy piece directly adjacent to it. For Wind Paths, the permitted direction must lead from the enemy piece toward the Shogun. The enemy's role and ability to attack do not matter. A Shogun **cannot reinforce or summon spirits** while it is in danger.
+A Shogun is **in danger** if there is an enemy piece directly adjacent to it. For Wind Paths, the permitted direction must lead from the enemy piece toward the Shogun. The enemy's role and ability to attack do not matter. An enemy on ordinary land does not threaten a Shogun on Water unless possessed by Tengu; enemies on Water or Water Shrines can threaten it only if the Water entry and ship availability restrictions permit it. A Shogun **cannot reinforce or summon spirits** while it is in danger.
 
 ## **Castle Infiltration**
 
@@ -338,15 +354,15 @@ A valid board must have:
 
 - A nonempty title and dimensions between 1 and 15 tiles on each axis.
 - Exactly four Bases and two Castles or Castle Walls on each faction's side.
-- At most two Windboosters and two Windstoppers per board.
+- At most two Wind Shrines of each polarity per board.
 - No Wind Paths between orthogonally adjacent tiles.
 - Every existing tile connected to the rest of the board through paths, trenches, or Wind Paths, ignoring wind direction for validation. *Portal jumps alone do not satisfy this requirement.*
 
-The tools are divided into **Tiles**, **Connections**, and **Selection**. Select is the default tool. Click the selected tool again to return to Select. Switching between Select and Move preserves the current selection.
+The tools are divided into **Tiles**, **Connections**, and **Selection**. Select is the default tool. Click the selected tool again to return to Select, except the Shrine tool cycles through positive Wind Shrine, negative Wind Shrine, and Water Shrine. Switching between Select and Move preserves the current selection.
 
 Click a cell or drag across a region with Select to select cells, including empty cells. Hold Shift to add or remove individual cells or regions from the selection. With Move, drag from within the selection to move it. If nothing is selected, Move can select a single cell. Moving a selection preserves its connections, while copying a selection preserves the connections between its copied tiles.
 
-Select **Symmetry** to cycle between None, Horizontal, Vertical, and Rotational symmetry. Symmetry applies to tile placement, erasing, and connections. Wind Path directions are mirrored accordingly.
+Select **Symmetry** to cycle between None, Horizontal, Vertical, Horizontal and Vertical, and Rotational symmetry. Symmetry applies to tile placement, erasing, and connections. Wind Path directions are mirrored accordingly.
 
 Drag a handle on any edge of the board to add or remove rows or columns, then confirm the new dimensions. Tiles and connections outside the new bounds are removed when reducing the board size.
 
@@ -354,7 +370,8 @@ Drag a handle on any edge of the board to add or remove rows or columns, then co
 | --- | --- |
 | Click with a tile tool | Place or replace a tile; clicking a matching tile selects it instead |
 | Drag with a tile tool | Fill empty cells; Castle and Castle Wall can also replace each other |
-| Click two tiles with a connection tool | Toggle their connection |
+| Click two tiles with Path selected | Toggle a chain of Paths through all existing tiles on the straight line between them |
+| Click two tiles with Trench or Wind Path selected | Toggle their connection |
 | Drag with Path selected | Connect consecutive tiles along the stroke |
 | Drag with Trench or Wind Path selected | Connect the first tile to the last tile (directional for Wind Paths) |
 | Right-click or right-drag | Erase tiles and their connections without changing tools |
@@ -384,4 +401,4 @@ When saving an untitled board under a new filename, its display title is set to 
 
 Select **Playtest** to start a Local match on the current board without saving it. The board must be valid, and the match uses an unlimited turn time limit. Leaving the playtest returns to the editor with the board and its unsaved changes preserved.
 
-**Protected boards cannot be overwritten or deleted**, but can be opened and saved under a new name using **Save As**. Select a saved custom board in the Host tab to play on it.
+**Official boards are protected and cannot be overwritten or deleted**, but can be opened and saved under a new name using **Save As**. Select a saved custom board in the Host tab to play on it.
