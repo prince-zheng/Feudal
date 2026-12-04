@@ -106,7 +106,7 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Wind Path** | Wavy | Yes (directional) | Movement depends on the wind level |
 
 - Moving across a connection costs one movement point, except when crossing a Wind Path during Turbo Winds without Tengu possession or when Kappa moves between Water tiles.
-- Pieces are considered **directly adjacent** if there is a direct connection from one piece's tile to the other's that permits entry under the applicable terrain and connection restrictions, regardless of occupancy, which may be directional.
+- Pieces are considered directly adjacent if there is a direct connection from one piece's tile to the other's that permits traversal under the applicable connection and Water restrictions, regardless of destination occupancy. Direct adjacency may be directional.
 - Pieces normally cannot move through occupied tiles.
 - Pieces can enter enemy Castle Walls through Trenches without destroying the walls.
 - Pieces starting on a Castle or Castle Wall *at the very beginning of the game* have a default movement of 1-2 tiles, regardless of role.
@@ -221,7 +221,7 @@ To summon, select the piece that will be possessed, *right-click* the Shogun, an
 
 ### **Danger**
 
-A Shogun is **in danger** if there is an enemy piece directly adjacent to it. For Wind Paths, the permitted direction must lead from the enemy piece toward the Shogun. The enemy's role and ability to attack do not matter. A Shogun **cannot reinforce or summon spirits** while it is in danger.
+A Shogun is **in danger** if an enemy piece is directly adjacent toward it. The enemy's role and ability to attack do not matter. A Shogun **cannot reinforce or summon spirits** while it is in danger.
 
 ## **Castle Infiltration**
 
