@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.3.0
+**Rules version:** v1.3.1
 
 [Download Feudal](https://github.com/prince-zheng/Feudal/releases/latest)
 
@@ -97,7 +97,7 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Wind Shrine (+)** | Shrine ring with plus sign | Increases the wind level by one while activated |
 | **Wind Shrine (-)** | Shrine ring with minus sign | Decreases the wind level by one while activated |
 | **Water Shrine** | Shrine ring with anchor | Permits entry onto Water |
-| **Water** | Breaking wave | Permits entry onto other Water and only one piece per faction may have a ship to occupy or traverse Water at a time |
+| **Water** | Breaking wave | Permits entry onto other Water and only one piece per faction may occupy or traverse Water at a time |
 
 | Connection | Appearance | Direct | Function |
 | --- | --- | --- | --- |
@@ -209,11 +209,11 @@ A faction may sacrifice its living, *unrevealed* Shogun to summon a spirit that 
 | --- | --- |
 | **Yokai** | Move 1-3 tiles per turn. |
 | **Tengu** | Move through occupied tiles; ignore Castle Wall, Wind Path, and Water functions. |
-| **Kappa** | Move between Water tiles without movement cost, occupy Water without a ship, and cannot be killed while on Water. |
+| **Kappa** | Move between Water tiles without movement cost, occupy Water without a ship, and cannot be killed while on Water. Kappa can leave Water only directly from its starting tile during a movement action. |
 
 **Only one spirit** can be active across the entire battlefield at a time. When its host is killed, the spirit disappears.
 
-To summon, select the piece that will be possessed, *right-click* the Shogun, and choose one of the spirits. Kappa is only available when the Shogun occupies a Water Shrine and the piece being possessed occupies Water. 
+To summon, select the piece that will be possessed, *right-click* the Shogun, and choose one of the spirits. Kappa is only available when the Shogun occupies a Water Shrine and the piece being possessed has occupied Water for at least three consecutive turns of its faction. 
 
 ### **Danger**
 
@@ -255,6 +255,7 @@ A faction wins as soon as it satisfies an applicable win condition.
 ## **Match rules**
 
 - **Undo:** Both players must agree to reverse the most recent gameplay action. A declined Undo cannot be requested again by the same player until another gameplay action occurs.
+- **Leave Match:** Before the first accepted gameplay action, either player may leave without a win, loss, statistics record, or saved replay. The remaining online player returns to the waiting lobby under the usual lobby ownership rules.
 - **Concede:** Either player may concede without the opponent's approval. Concession ends the match and cannot be undone.
 - **Rematch:** After a match ends, both players can agree to play again on the same board. Factions are swapped, and roles are randomized again.
 - **Reveal Pieces:** After a match ends, both players can agree to reveal all pieces throughout the entire replay history. A declined request cannot be requested again by the same player. Undo is no longer available once all pieces are revealed.
@@ -267,7 +268,7 @@ The timer continues while viewing menus or replays. In Local mode, the next play
 
 ### **Disconnects**
 
-**Online matches pause if a player disconnects.** The disconnected player can automatically reconnect while the original host remains running and the reconnection reservation is valid. Rejoining manually using the same room code or host address can also restore a reserved seat when the original local credentials are retained. Leaving a completed match requires confirmation.
+**Online matches pause if a player disconnects.** The disconnected player can automatically reconnect while the original host remains running and the reconnection reservation is valid. Rejoining manually using the same room code or host address can also restore a reserved seat when the original local credentials are retained. Rejoining a relay room replaces a stale connection to the same reserved seat, and the client retries a stalled version handshake automatically. Leaving a completed match requires confirmation.
 
 If a player leaves after a match ends, the remaining player returns to the waiting screen after 5 seconds. In Public and Private lobbies, the room code, board, and turn time limit are retained, and the remaining player becomes the host. Public lobbies are listed again in Public Rooms. Private lobbies still require host approval. In Direct IP lobbies, the lobby reopens only if the original host remains. A new match begins with randomly assigned factions once another player joins.
 
