@@ -97,7 +97,7 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Wind Shrine (+)** | Shrine ring with plus sign | Increases the wind level by one while activated |
 | **Wind Shrine (-)** | Shrine ring with minus sign | Decreases the wind level by one while activated |
 | **Water Shrine** | Shrine ring with anchor | Permits entry onto Water |
-| **Water** | Breaking wave | Permits entry onto other Water and only one piece per faction may occupy or traverse Water at a time. |
+| **Water** | Breaking wave | Permits entry onto other Water and only one piece per faction may occupy or traverse Water at a time |
 
 | Connection | Appearance | Direct | Function |
 | --- | --- | --- | --- |
