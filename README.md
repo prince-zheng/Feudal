@@ -106,7 +106,7 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Wind Path** | Wavy | Yes (directional) | Movement depends on the wind level |
 
 - Moving across a connection costs one movement point, except when crossing a Wind Path during Turbo Winds without Tengu possession or when Kappa moves between Water tiles.
-- Pieces are considered **directly adjacent** if there is a direct connection between the tiles they occupy. Adjacency through Wind Paths depends on their currently permitted directions.
+- Pieces are considered **directly adjacent** if there is a direct connection from one piece's tile to the other's that permits entry under the applicable terrain and connection restrictions, regardless of occupancy, which may be directional.
 - Pieces normally cannot move through occupied tiles.
 - Pieces can enter enemy Castle Walls through Trenches without destroying the walls.
 - Pieces starting on a Castle or Castle Wall *at the very beginning of the game* have a default movement of 1-2 tiles, regardless of role.
@@ -122,7 +122,7 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 
 ### **Water**
 
-Pieces may enter Water only from a Water Shrine or another Water tile and may leave Water through any otherwise legal connection. Each faction has one ship, so at most one ordinary piece may occupy or traverse Water at a time. Tengu ignores Water entry and ship restrictions. Kappa ignores the ship limit but must use a Water Shrine to enter from land. Kills that require entry onto Water follow these same restrictions. Frisking and Shogun danger follow the usual direct-connection rules, except that ordinary land cannot interact in either way toward Water unless the acting piece is possessed by Tengu. Frisking and danger toward Water also require ship availability, subject to the Tengu and Kappa exemptions.
+Pieces may enter Water only from a Water Shrine or another Water tile and may leave Water through any otherwise legal connection. Each faction has one ship, so at most one ordinary piece may occupy or traverse Water at a time. Tengu ignores Water entry and ship restrictions. Kappa ignores the ship limit but must use a Water Shrine to enter from land. 
 
 ### **Wind level**
 
@@ -221,7 +221,7 @@ To summon, select the piece that will be possessed, *right-click* the Shogun, an
 
 ### **Danger**
 
-A Shogun is **in danger** if there is an enemy piece directly adjacent to it. For Wind Paths, the permitted direction must lead from the enemy piece toward the Shogun. The enemy's role and ability to attack do not matter. An enemy on ordinary land does not threaten a Shogun on Water unless possessed by Tengu; enemies on Water or Water Shrines can threaten it only if the Water entry and ship availability restrictions permit it. A Shogun **cannot reinforce or summon spirits** while it is in danger.
+A Shogun is **in danger** if there is an enemy piece directly adjacent to it. For Wind Paths, the permitted direction must lead from the enemy piece toward the Shogun. The enemy's role and ability to attack do not matter. A Shogun **cannot reinforce or summon spirits** while it is in danger.
 
 ## **Castle Infiltration**
 
