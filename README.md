@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.2.0
+**Rules version:** v1.2.2
 
 [Download Feudal](https://github.com/prince-zheng/Feudal/releases/latest)
 
@@ -25,21 +25,21 @@ Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strate
 
 ### **System Requirements**
 - macOS (Apple Silicon) or Windows (x64)
-- Java 17 or newer (Java 21 recommended)
+- Java 17 or newer (Java 21 recommended) if using an external Java runtime
 - Internet connection for Public and Private lobbies and updates
 
 ### **Installation**
 
-Download the appropriate ZIP from the [latest release](https://github.com/prince-zheng/Feudal/releases/latest):
+Download the appropriate ZIP from the [releases page](https://github.com/prince-zheng/Feudal/releases):
 
 | Platform | Download |
 | --- | --- |
 | **macOS (Apple Silicon)** | `Feudal-macos-arm64.zip` |
 | **Windows (64-bit Intel/AMD)** | `Feudal-windows-x64.zip` |
 
-Extract the entire ZIP into a writable folder and launch Feudal from that folder. Keep the application, installation marker, and accompanying data and libraries together. A compatible Java runtime is required.
+Extract the entire ZIP into a writable folder and launch Feudal. On macOS, `Feudal.app` is self-contained and can be moved out of the Feudal folder, including into Applications. On Windows, keep the application, installation marker, and accompanying data and libraries together. A compatible Java runtime is included in the packaged downloads.
 
-Feudal checks for updates automatically. You can also select **Check for Updates** in Settings or click the version number on the main menu to check for updates and view release notes.
+Feudal checks for updates automatically. You can also select **Check for Updates** in Settings or click the version number on the main menu to check for updates and view release notes. Updates may include required intermediate versions or special editions. **Install v1.2.2 to support future automatic updates on macOS.** Automatic updates require a writable installation; on macOS, move the application to its intended location in Finder if macOS launches it from a temporary location.
 
 ### **User data**
 
@@ -65,7 +65,7 @@ In the **Host** tab, select a lobby type, board, and turn time limit, then start
 
 In the **Join** tab, enter a room code, IP address, or hostname, then select **Join**. You can also select an available lobby from **Public Rooms** or select **Join Random Game** to join a random available public lobby. Room codes are not case-sensitive.
 
-Public and Private lobbies use a Cloudflare-hosted relay and do not require port forwarding or a private virtual network. Direct IP uses port `21826` and requires both players to be able to reach each other over a trusted network, such as a shared local network or a private virtual network. Online players must use the same release, build, and network protocol. The host must keep Feudal running throughout the match.
+Public and Private lobbies use a Cloudflare-hosted relay and do not require port forwarding or a private virtual network. Direct IP uses port `21826` and requires both players to be able to reach each other over a trusted network, such as a shared local network or a private virtual network. Online players must use the same version, build, and network protocol. Special editions of the same version and build can play together if they use the same network protocol. The host must keep Feudal running throughout the match.
 
 Enter a **Display Name** of up to 24 characters in the Host or Join tab. Names may contain letters, numbers, spaces, underscores, and hyphens. Names do not have to be unique, and no account is needed. If left blank, the name defaults to Guest. The display name is ignored in Local mode.
 
@@ -90,7 +90,7 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Field** | White | N/A |
 | **Base** | Black | Starting position and friendly reinforcement destination |
 | **Castle** | Black with crown | Starting position, friendly reinforcement destination, and enemy infiltration target |
-| **Castle Wall** | Black with striped crown | A protected castle tile that prevents enemy entry and actions |
+| **Castle Wall** | Black with striped crown | A protected castle tile that normally prevents enemy entry and actions |
 | **Portal** | Black and white swirl | Permits movement to any other portal without movement cost |
 | **Windbooster** | White with plus sign | Increases the wind level by one while activated |
 | **Windstopper** | White with minus sign | Decreases the wind level by one while activated |
@@ -98,12 +98,13 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | Connection | Appearance | Direct | Function |
 | --- | --- | --- | --- |
 | **Path** | Solid | Yes | N/A |
-| **Trench** | Dashed | No | N/A |
+| **Trench** | Dashed | No | Permits movement through enemy Castle Walls |
 | **Wind Path** | Wavy | Yes (directional) | Movement depends on the wind level |
 
 - Moving across a connection costs one movement point, except when crossing a Wind Path during Turbo Winds without Tengu possession.
 - Pieces are considered **directly adjacent** if there is a direct connection between the tiles they occupy. Adjacency through Wind Paths depends on their currently permitted directions.
 - Pieces normally cannot move through occupied tiles.
+- Pieces can enter enemy Castle Walls through Trenches without destroying the walls.
 - Pieces starting on a Castle or Castle Wall *at the very beginning of the game* have a default movement of 1-2 tiles, regardless of role.
 - The same complete game state may occur **at most three times**. An action that would produce a fourth occurrence is illegal.
 
@@ -203,11 +204,11 @@ To summon, select the piece that will be possessed, *right-click* the Shogun, an
 
 ### **Danger**
 
-A Shogun is **in danger** if there is an enemy piece directly adjacent to it. The enemy's role and ability to attack do not matter. A Shogun **cannot reinforce or summon spirits** while it is in danger.
+A Shogun is **in danger** if there is an enemy piece directly adjacent to it. For Wind Paths, the permitted direction must lead from the enemy piece toward the Shogun. The enemy's role and ability to attack do not matter. A Shogun **cannot reinforce or summon spirits** while it is in danger.
 
 ## **Castle Infiltration**
 
-Entering an enemy Castle reveals the infiltrating piece and grants a role-specific bonus ability. Pieces possessed by Tengu may also infiltrate enemy Castle Walls.
+Entering an enemy Castle reveals the infiltrating piece and grants a role-specific bonus ability. Pieces entering enemy Castle Walls through Trenches or while possessed by Tengu also infiltrate them. Passing through an enemy Castle or Castle Wall without ending the action on it does not grant an infiltration bonus.
 
 | Role | Bonus ability |
 | --- | --- |
@@ -229,12 +230,12 @@ A faction wins as soon as it satisfies an applicable win condition.
 | Victory | Condition |
 | --- | --- |
 | **Capture** | The enemy Shogun and Ninja are both killed |
-| **Conquer** | Your Ninja enters an enemy Castle |
+| **Conquer** | Your Ninja enters an enemy Castle or Castle Wall |
 | **Costly** | Your Daimyo is killed |
 | **Court** | Reveal five enemy pieces, including killed pieces |
 | **Confine** | The opponent does not have any legal moves or actions |
 | **Concede** | The opponent voluntarily concedes |
-| **Clocked** | The opponent runs out of time |
+| **Clock** | The opponent runs out of time |
 
 **There are no draws.** If both factions satisfy a win condition simultaneously, Buddhist wins.
 
@@ -242,7 +243,7 @@ A faction wins as soon as it satisfies an applicable win condition.
 
 - **Undo:** Both players must agree to reverse the most recent gameplay action. A declined Undo cannot be requested again by the same player until another gameplay action occurs.
 - **Concede:** Either player may concede without the opponent's approval. Concession ends the match and cannot be undone.
-- **Rematch:** After a match ends, both players can agree to play again on the same battlefield. Factions are swapped, and roles are randomized again.
+- **Rematch:** After a match ends, both players can agree to play again on the same board. Factions are swapped, and roles are randomized again.
 - **Reveal Pieces:** After a match ends, both players can agree to reveal all pieces throughout the entire replay history. A declined request cannot be requested again by the same player. Undo is no longer available once all pieces are revealed.
 
 ### **Turn time limit**
@@ -263,7 +264,7 @@ If a player leaves after a match ends, the remaining player returns to the waiti
 
 Select **Save Replay** after a match ends to save the replay as a *Personal Replay*, or a *Public Replay* if all pieces have been revealed. Personal replays are shown in black, and Public replays are shown in red. Saved replays include the display names of both players, or their faction names in Local mode. The default filename follows the format `Shinto vs Buddhist Board Name Personal/Public Date Time`, with the corresponding display names and replay type substituted.
 
-Saved replays can be played, renamed, or deleted from the replay menu. Use the timeline or playback controls to browse the replay manually or automatically.
+Saved replays can be played, renamed, or deleted from the replay library using the play, pencil, and trash icons, respectively. Click a replay to select it and click it again to view it. Multiple replays can be selected by dragging or holding Shift while clicking. Use the search field to find replays by filename and scroll or drag the scrollbar to browse the library. Use the timeline or playback controls to browse a replay manually or automatically.
 
 ### **Chat**
 
@@ -280,6 +281,8 @@ Notes are **private** and can be edited during either player's turn without affe
 ### **Indicators**
 
 **Legal-action indicators** are red dots. The **last-action indicators** are boxes, which are black for movement, red for killing, blue for frisking, green for reinforcement, and purple for possession.
+
+In online matches, **ping indicators** appear beside both players’ display names. Hover over an indicator to view the corresponding ping in milliseconds. Hover over your own indicator to also view the response time of your last action.
 
 ## **Controls**
 
@@ -299,8 +302,12 @@ Notes are **private** and can be edited during either player's turn without affe
 | Space | Toggle autoplay in online or saved replays |
 | Space / Enter | Pass View or Continue in Local mode |
 | T | Open or toggle chat in online mode, when not typing |
-| Ctrl / Cmd + F | Search the Rulebook while it is open |
-| Enter / Shift + Enter | Find the next or previous match in the Rulebook |
+| Ctrl / Cmd + F | Search the Rulebook or replay library while it is open |
+| Enter / Shift + Enter | Find the next or previous match while searching the Rulebook or replay library |
+| Space | View a single selected replay in the replay library |
+| Enter | Rename a single selected replay in the replay library when not searching |
+| Backspace / Delete | Delete selected replays |
+| Ctrl / Cmd + A | Select all replays in the replay library when not searching |
 | Esc | Close the active menu, return from replay, or request to concede or leave the match |
 
 ## **Board editor**
@@ -310,27 +317,51 @@ Create custom boards by selecting **Editor** on the main menu.
 A valid board must have:
 
 - A nonempty title and dimensions between 1 and 15 tiles on each axis.
-- Exactly four Bases and two Castle or Castle Wall tiles on each faction's side.
-- At most two Windboosters and two Windstoppers per battlefield.
+- Exactly four Bases and two Castles or Castle Walls on each faction's side.
+- At most two Windboosters and two Windstoppers per board.
 - No Wind Paths between orthogonally adjacent tiles.
-- Every existing tile connected to the rest of the battlefield through paths, trenches, or Wind Paths, ignoring wind direction for validation. *Portal jumps alone do not satisfy this requirement.*
+- Every existing tile connected to the rest of the board through paths, trenches, or Wind Paths, ignoring wind direction for validation. *Portal jumps alone do not satisfy this requirement.*
+
+The tools are divided into **Tiles**, **Connections**, and **Selection**. Select is the default tool. Click the selected tool again to return to Select. Switching between Select and Move preserves the current selection.
+
+Click a cell or drag across a region with Select to select cells, including empty cells. Hold Shift to add or remove individual cells or regions from the selection. With Move, drag from within the selection to move it. If nothing is selected, Move can select a single cell. Moving a selection preserves its connections, while copying a selection preserves the connections between its copied tiles.
+
+Select **Symmetry** to cycle between None, Horizontal, Vertical, and Rotational symmetry. Symmetry applies to tile placement, erasing, and connections. Wind Path directions are mirrored accordingly.
+
+Drag a handle on any edge of the board to add or remove rows or columns, then confirm the new dimensions. Tiles and connections outside the new bounds are removed when reducing the board size.
 
 | Control | Function |
 | --- | --- |
-| Click or drag with a tile tool | Place tile |
-| Click two tiles with Path or Trench selected | Toggle their connection |
-| Drag with Path or Trench selected | Connect consecutive tiles along the stroke |
-| Click two tiles or drag with Wind Path selected | Connect the first tile to the last tile in the selected direction |
+| Click with a tile tool | Place or replace a tile; clicking a matching tile selects it instead |
+| Drag with a tile tool | Fill empty cells; Castle and Castle Wall can also replace each other |
+| Click two tiles with a connection tool | Toggle their connection |
+| Drag with Path selected | Connect consecutive tiles along the stroke |
+| Drag with Trench or Wind Path selected | Connect the first tile to the last tile (directional for Wind Paths) |
 | Right-click or right-drag | Erase tiles and their connections without changing tools |
-| Click the selected tool again | Deselect the tool; left-click or drag to erase |
-| Left / Right arrows | Cycle through tools, including no selection |
+| Click or drag with Eraser selected | Erase tiles and their connections |
+| Click or drag with Select selected | Select a cell or rectangular region |
+| Shift-click or Shift-drag with Select or Move selected | Add or remove cells from the selection |
+| Drag with Move selected | Move the selection |
+| Arrow keys | Move the selection with Select or Move selected |
+| Scroll | Cycle through tools within the current category |
+| V / M / E | Select / Move / Eraser |
+| H | Cycle symmetry modes |
+| Ctrl / Cmd + A | Select all existing tiles |
+| Ctrl / Cmd + C / X | Copy / Cut the selection |
+| Ctrl / Cmd + V | Paste at a single selected cell or choose a destination |
+| Backspace / Delete | Delete selected tiles and their connections |
 | Ctrl / Cmd + Z | Undo |
 | Ctrl / Cmd + Y or Ctrl / Cmd + Shift + Z | Redo |
+| Ctrl / Cmd + N | New board |
+| Ctrl / Cmd + O | Open board |
 | Ctrl / Cmd + S | Save |
 | Ctrl / Cmd + Shift + S | Save As |
-| Enter | Validate the battlefield |
-| Esc | Cancel an unfinished connection or leave the editor |
+| Ctrl / Cmd + P | Playtest |
+| Enter | Validate the board |
+| Esc | Cancel an unfinished operation, clear the selection, or leave the editor |
 
-When saving an untitled battlefield under a new filename, its display title is set to that filename automatically.
+When saving an untitled board under a new filename, its display title is set to that filename automatically.
+
+Select **Playtest** to start a Local match on the current board without saving it. The board must be valid, and the match uses an unlimited turn time limit. Leaving the playtest returns to the editor with the board and its unsaved changes preserved.
 
 **Protected boards cannot be overwritten or deleted**, but can be opened and saved under a new name using **Save As**. Select a saved custom board in the Host tab to play on it.
